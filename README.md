@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/Kh43t/black-friday-deal-finder-2026/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/Kh43t/black-friday-deal-finder-2026/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
-True Low v2 — a real Black Friday deal finder. 87 deals across 11 stores, found and checked on 28 Nov 2026 (Black Friday weekend) against the stores and the deals sources that report them, with 50 of them confirmed still live at the 19:20 WIB check. Every deal shows its product, store, store link, sale price, usual price, discount and check time — plus an honest verdict on whether it is really a deal (TRUE LOW, STRONG DEAL, ROUTINE SALE, or INFLATED LIST when the “was” price is padded). Search and filters by category, store, discount and verdict all work; two quick toggles show deals whose sale ends today and deals under $50; deals can be sorted by deal score, discount, dollars saved or price; the same product is compared across stores wherever a second price was found. Each store card notes when that store's sale ends.
+True Low v2 — a real Black Friday deal finder. 106 deals across 12 stores, found and checked on 28 Nov 2026 (Black Friday weekend) against the stores and the deals sources that report them, with 68 of them confirmed still live at the 19:20 WIB check. Every deal shows its product, store, store link, sale price, usual price, discount and check time — plus an honest verdict on whether it is really a deal (TRUE LOW, STRONG DEAL, ROUTINE SALE, or INFLATED LIST when the “was” price is padded). Search and filters by category, store, discount and verdict all work; two quick toggles show deals whose sale ends today and deals under $50; deals can be sorted by deal score, discount, dollars saved or price; the same product is compared across stores wherever a second price was found. Each store card notes when that store's sale ends.
 
 ## Run it
 
@@ -27,7 +27,7 @@ Each deal names its source and the date that source reported the price (WIRED, 9
 - `app/render.js` — the deal cards and the deal detail page
 - `app/browse.js` — search / filter / sort
 - `app/scoring.js` — discount math, verdicts, deal score
-- `app/catalog.js` — the 87 checked deals, 11 stores, sale end dates
+- `app/catalog.js` — the 106 checked deals, 12 stores, sale end dates
 - `app/icons/` — original category icons
 - `screenshots/` — renders of the site itself
 
