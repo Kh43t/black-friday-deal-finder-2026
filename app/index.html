@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>True Low — Real Black Friday Deals, Checked Today</title>
-<meta name="description" content="A Black Friday deal finder with real deals, checked 27 Nov 2026: sale price, usual price, discount and an honest verdict on whether each deal is really a deal.">
+<title>True Low — 87 Black Friday Deals, Live-Checked 28 Nov Across 11 Stores</title>
+<meta name="description" content="A Black Friday deal finder with 86 real deals across 11 stores, live-checked 28 Nov 2026: sale price, usual price, discount and an honest verdict on whether each deal is really a deal.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
+<header class="masthead">
+  <div class="wrap masthead-top">
     <div class="brand">
-      <span class="brand-mark">TL</span>
+      <span class="mark">TL</span>
       <div>
         <h1>True Low</h1>
-        <p class="tagline">Real Black Friday deals, checked today — no padded “was” prices.</p>
+        <p class="tagline">Real Black Friday deals, live-checked — no padded “was” prices.</p>
       </div>
     </div>
-    <p class="header-date">Black Friday · 27 Nov 2026<br><span id="stat-checked">Checked 27 Nov 2026</span></p>
+    <p class="masthead-date">Black Friday weekend · 28 Nov 2026<br><span id="stat-checked">Checked 28 Nov 2026, 19:20 WIB</span></p>
   </div>
-  <div class="wrap stats">
+  <p class="wrap fresh" id="fresh-banner">✓ Live price checks — deals confirmed still live on 28 Nov 2026, 19:20 WIB.</p>
+  <div class="wrap statrow">
     <div class="stat"><strong id="stat-deals">–</strong><span>deals checked</span></div>
+    <div class="stat"><strong id="stat-stores">–</strong><span>stores</span></div>
+    <div class="stat"><strong id="stat-live">–</strong><span>confirmed live today</span></div>
     <div class="stat"><strong id="stat-lows">–</strong><span>true lows</span></div>
     <div class="stat"><strong id="stat-saved">–</strong><span>total savings</span></div>
     <div class="stat"><strong id="stat-biggest">–</strong><span>biggest discount</span></div>
@@ -29,9 +32,9 @@
 
 <main class="wrap">
   <section id="list-view">
-    <div class="filters" aria-label="Find deals">
+    <div class="panel-filters" aria-label="Find deals">
       <div class="filter-row">
-        <label class="search-box">
+        <label class="search-wrap">
           <span class="visually-hidden">Search deals</span>
           <input id="search" type="search" placeholder="Search a product, brand or store…" autocomplete="off">
         </label>
@@ -55,12 +58,18 @@
         </label>
         <button id="clear-filters" type="button">Clear</button>
       </div>
+      <div class="toggle-row">
+        <button id="toggle-ending" type="button" class="toggle">Sale ends today</button>
+        <button id="toggle-under50" type="button" class="toggle">Under $50</button>
+        <span class="toggle-hint">Best Buy, Kohl's and Macy's Black Friday sales end tonight, 28 Nov.</span>
+      </div>
       <div id="category-chips" class="chips" role="group" aria-label="Category"></div>
       <p class="legend" id="verdict-legend">
-        <span class="verdict verdict-true-low">TRUE LOW</span> lowest price seen ·
-        <span class="verdict verdict-strong">STRONG DEAL</span> big, real cut ·
-        <span class="verdict verdict-routine">ROUTINE SALE</span> seen before ·
-        <span class="verdict verdict-inflated">INFLATED LIST</span> “was” price padded
+        <span class="tag tag-true-low">TRUE LOW</span> lowest price seen ·
+        <span class="tag tag-strong">STRONG DEAL</span> big, real cut ·
+        <span class="tag tag-routine">ROUTINE SALE</span> seen before ·
+        <span class="tag tag-inflated">INFLATED LIST</span> “was” price padded ·
+        <span class="live-dot">● LIVE 28 NOV</span> price confirmed live today
       </p>
     </div>
     <p class="result-line"><span id="result-count">–</span> · sorted by deal score unless you pick another sort</p>
@@ -69,14 +78,14 @@
   <section id="detail-view" hidden></section>
 </main>
 
-<footer class="site-footer">
+<footer class="footer">
   <div class="wrap">
     <h2>How these deals were checked</h2>
-    <p>Every deal on this page was found and checked on <strong>27 Nov 2026</strong> against the store itself or a deals source that names the store. Each card shows the source and the date that source reported the price. The discount is computed from the sale price and the usual price — it always adds up. The verdict is honest: a <strong>TRUE LOW</strong> is the lowest price seen for that listing, a <strong>STRONG DEAL</strong> is a big real cut, a <strong>ROUTINE SALE</strong> is a discount seen before, and an <strong>INFLATED LIST</strong> means the “was” price is padded, so the saving is smaller than claimed.</p>
-    <p>Prices move fast on Black Friday — always confirm the price on the store page before you buy. This finder takes no payment and stores nothing about you; the “View at store” links open the store’s search for the exact product.</p>
-    <p class="fineprint">True Low is an independent deal finder built for the make.fun “Build the best real Black Friday deal finder” bounty. Store names belong to their owners. Deals: Amazon, Best Buy, Walmart, Target, Costco. Sources: 9to5Toys, 9to5Google, Tom’s Guide, Product Bible, Best Buy, Costco.com, Nintendo.com, DealNews, RetailShout, Kart Deals, ComicBook, Miami Herald.</p>
+    <p>Every deal on this page was found and checked on <strong>28 Nov 2026</strong> against a deals source that names the store — WIRED, 9to5Toys, Mashable, iClarified, TopSave, TradingView, USA Today, DealNews, Tom's Guide, Costco.com and the retailers' own announcements. Each card shows the source, and deals with a <strong>● LIVE 28 NOV</strong> badge were confirmed still live at today's check. The discount is computed from the sale price and the usual price — it always adds up. The verdict is honest: a <strong>TRUE LOW</strong> is the lowest price seen for that listing, a <strong>STRONG DEAL</strong> is a big real cut, a <strong>ROUTINE SALE</strong> is a discount seen before, and an <strong>INFLATED LIST</strong> means the “was” price is padded, so the saving is smaller than claimed.</p>
+    <p>Sale end dates come from the retailers' announcements: Best Buy, Kohl's and Macy's end 28 Nov; Walmart and Target end 29 Nov; Amazon and Costco run to 30 Nov; Home Depot runs to 2 Dec. Prices move fast on Black Friday weekend — always confirm the price on the store page before you buy. This finder takes no payment and stores nothing about you; the “View at store” links open the store's search for the exact product.</p>
+    <p class="fineprint">True Low is an independent deal finder built for the make.fun “Build the best real Black Friday deal finder” bounty. Store names belong to their owners. Deals: Amazon, Best Buy, Walmart, Target, Costco, Dell, Kohl's, Macy's, Wayfair, Home Depot, Newegg. Sources: WIRED, 9to5Toys, 9to5Google, Mashable, iClarified, TopSave, TradingView, USA Today, DealNews, Tom's Guide, Product Bible, Best Buy, Costco.com, Nintendo.com, RetailShout, Kart Deals, ComicBook, Miami Herald.</p>
   </div>
 </footer>
-<script type="module" src="main.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

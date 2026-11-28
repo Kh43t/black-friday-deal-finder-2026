@@ -9,14 +9,9 @@ import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const appRoot = resolve(fileURLToPath(new URL("./app", import.meta.url)));
+const appDir = resolve(fileURLToPath(new URL("./app", import.meta.url)));
 
-const args = process.argv.slice(2);
-const portFlag = args.indexOf("--port");
-const wanted = portFlag === -1 ? 8080 : Number(args[portFlag + 1]);
-const port = Number.isInteger(wanted) && wanted > 0 && wanted < 65536 ? wanted : 8080;
-
-const TYPES: Record<string, string> = {
+const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
@@ -28,21 +23,32 @@ const TYPES: Record<string, string> = {
   ".jpeg": "image/jpeg",
 };
 
-const server = createServer((req, res) => {
+function pickPort() {
+  const at = process.argv.indexOf("--port");
+  const raw = at === -1 ? 8080 : Number(process.argv[at + 1]);
+  return Number.isInteger(raw) && raw > 0 && raw < 65536 ? raw : 8080;
+}
+
+function resolveTarget(url) {
   let path = "/";
   try {
-    path = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
+    path = decodeURIComponent(new URL(url ?? "/", "http://localhost").pathname);
   } catch {
+    return null;
+  }
+  if (path.endsWith("/")) path += "index.html";
+  const file = resolve(join(appDir, normalize(path)));
+  if (file !== appDir && !file.startsWith(appDir + sep)) return null;
+  return file;
+}
+
+const server = createServer((req, res) => {
+  const file = resolveTarget(req.url);
+  if (file === null) {
     res.writeHead(400).end("bad request");
     return;
   }
-  if (path.endsWith("/")) path += "index.html";
-  const file = resolve(join(appRoot, normalize(path)));
-  if (file !== appRoot && !file.startsWith(appRoot + sep)) {
-    res.writeHead(403).end("forbidden");
-    return;
-  }
-  let size: number;
+  let size;
   try {
     const info = statSync(file);
     if (!info.isFile()) throw new Error("not a file");
@@ -52,13 +58,14 @@ const server = createServer((req, res) => {
     return;
   }
   res.writeHead(200, {
-    "content-type": TYPES[extname(file).toLowerCase()] ?? "application/octet-stream",
+    "content-type": MIME[extname(file).toLowerCase()] ?? "application/octet-stream",
     "content-length": size,
     "cache-control": "no-store",
   });
   createReadStream(file).pipe(res);
 });
 
+const port = pickPort();
 server.listen(port, () => {
   console.log(`True Low serving app/ at http://localhost:${port}/`);
 });
